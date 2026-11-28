@@ -7,7 +7,7 @@ import sonidos.*
 import historial.*
 
 //Todos los manager
-import managers.managerZombies.ManagerZobies
+import managers.managerZombies.ManagerZombies
 import managers.managerOleadas.Oleadas
 import managers.managerProyectiles.ManagerProyectiles
 import managers.managerPlantas.ManagerPlantas
@@ -18,7 +18,7 @@ object juego {
     method configurar() {
         game.title("Plantas vs Zombies")
         game.height(6) // 5 filas de pasto + 1 de panel
-        game.width(9)
+        game.width(10) // 1 columna para los soles, 8 para las cartas y 1 para la oleada
         game.cellSize(100)
         // se espera a que el juego arranque (game.start()): antes de eso Wollok no deja reproducir sonidos
         game.schedule(1, { self.cambiar(menuPrincipal) })
@@ -77,8 +77,8 @@ object partida {
 
     // cada manager recibe al crearse los otros managers que necesita
     method crearManagers() {
-        managerZombies = new ManagerZobies()
-        managerProyectiles = new ManagerProyectiles()
+        managerZombies = new ManagerZombies()
+        managerProyectiles = new ManagerProyectiles(managerDeZombies = managerZombies)
         managerPlantas = new ManagerPlantas(managerDeProyectiles = managerProyectiles, managerDeZombies = managerZombies)
         oleada = new Oleadas(managerZombies = managerZombies)
         managerDeSoles = new ManagerDeSoles()
@@ -103,7 +103,7 @@ object partida {
         juego.terminar(finDePartida)
     }
 
-    method resultado() = new Resultado(nombre = jugador.nombre(), 
+    method resultado() = new Resultado(nombre = jugador.nombre(),
                                        zombiesMatados = self.zombiesMatados(),
                                        oleada = self.oleadaAlcanzada())
 

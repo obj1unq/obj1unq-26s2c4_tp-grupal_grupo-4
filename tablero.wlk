@@ -2,21 +2,24 @@ import entidades.entidad.*
 import wollok.game.*
 import jugador.*
 import cartas.*
+import juego.partida
 
-class CeldaPasto inherits Entidad(image = "pasto.jpg", tipo = "Celda") {
+class CeldaPasto inherits Entidad(image = "pasto.jpg") {}
 
-
-}
-
-class CeldaPanel inherits Entidad(image = "panel.png", tipo = "Panel") {
-
-}
+class CeldaPanel inherits Entidad(image = "panel.png") {}
 
 object contadorSoles {
     method position() = game.at(0, tablero.filaDelPanel())
     method image() = "sol.png"
     method text() = jugador.soles().toString()
     method textColor() = "000000FF"
+}
+
+// la última columna del panel: muestra en qué oleada va la partida
+object contadorOleada {
+    method position() = game.at(game.width() - 1, tablero.filaDelPanel())
+    method text() = "Oleada " + partida.oleadaAlcanzada()
+    method textColor() = "FFFFFFFF"
 }
 
 object tablero {
@@ -63,6 +66,7 @@ object tablero {
             game.addVisual(new CeldaPanel(position = game.at(x, self.filaDelPanel())))
         })
         game.addVisual(contadorSoles)
+        game.addVisual(contadorOleada)
         cartas.disponibles().forEach({ carta => game.addVisual(carta) })
     }
 }

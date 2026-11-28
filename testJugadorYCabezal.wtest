@@ -41,7 +41,7 @@ describe "cabezal" {
 
     method initialize() {
         partida.crearManagers()
-        cabezal.position(game.at(3, 2))
+        cabezal.moverA(game.at(3, 2))
         jugador.reiniciarSoles() // arranca con 150
     }
 
@@ -75,7 +75,7 @@ describe "cabezal" {
     }
 
     test "el cabezal no sale del pasto" {
-        cabezal.position(game.at(0, 0))
+        cabezal.moverA(game.at(0, 0))
         cabezal.moverA(game.at(-1, 0))
         assert.equals(game.at(0, 0), cabezal.position())
     }

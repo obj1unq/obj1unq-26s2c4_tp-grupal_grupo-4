@@ -5,14 +5,13 @@ import cartas.*
 import juego.*
 import entidades.entidad.*
 
-// hereda de Entidad: así tiene position, image y tipo como el resto de las cosas del tablero
-// (los managers de zombies y proyectiles le preguntan el tipo a todo lo que hay en su celda)
-object cabezal inherits Entidad(position = game.at(0, 0), image = "cabezal.png", tipo = "Cabezal") {
+// hereda de Entidad: así tiene position e image como el resto de las cosas del tablero
+object cabezal inherits Entidad(position = game.at(0, 0), image = "cabezal.png") {
 
     // MOVIMIENTO: solo dentro del pasto, nunca sobre el panel
     method moverA(destino) {
         if (tablero.esCeldaDePasto(destino)) {
-            self.position(destino)
+            position = destino
         }
     }
 
@@ -39,7 +38,7 @@ object cabezal inherits Entidad(position = game.at(0, 0), image = "cabezal.png",
 
     // TECLAS Y COLISIONES
     method configurar() {
-        self.position(game.at(0, 0))
+        position = game.at(0, 0)
         game.addVisual(self)
         keyboard.up().onPressDo({ self.moverA(position.up(1)) })
         keyboard.down().onPressDo({ self.moverA(position.down(1)) })

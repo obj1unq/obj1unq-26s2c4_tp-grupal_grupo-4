@@ -3,6 +3,7 @@ import jugador.*
 import juego.*
 import menuPrincipal.*
 import historial.*
+import tablero.*
 import entidades.zombies.*
 
 describe "pantallas" {
@@ -63,6 +64,13 @@ describe "partida" {
         self.matarUnZombie()
         self.matarUnZombie()
         assert.equals(2, partida.zombiesMatados())
+    }
+
+    test "el panel muestra la oleada actual" {
+        assert.equals("Oleada 0", contadorOleada.text())
+        partida.oleada().generarNuevaOleada()
+        partida.oleada().generarNuevaOleada()
+        assert.equals("Oleada 2", contadorOleada.text())
     }
 
     test "al terminar, la partida guarda su resultado en el historial" {
