@@ -25,6 +25,7 @@ describe "zombies" {
 
     test "un zombie da un paso recién cuando pasan sus ticks" {
         const zombie = new Zombie(position = game.at(5, 2))
+        game.addVisual(zombie)
         9.times({ i => zombie.pasarTick() })
         assert.equals(game.at(5, 2), zombie.position())
         zombie.pasarTick()
@@ -33,6 +34,7 @@ describe "zombies" {
 
     test "un zombie llega a la casa cuando pasa la primera columna" {
         const zombie = new Zombie(position = game.at(0, 2))
+        game.addVisual(zombie)
         10.times({ i => zombie.pasarTick() })
         assert.that(zombie.llegoALaCasa())
     }
@@ -191,6 +193,17 @@ describe "proyectiles" {
         assert.notThat(partida.managerProyectiles().hayEntidades())
     }
 
+    test "si hay dos zombies en la celda, el proyectil le pega a uno solo" {
+        const zombieA = new Zombie(position = game.at(3, 2))
+        const zombieB = new Zombie(position = game.at(3, 2))
+        game.addVisual(zombieA)
+        game.addVisual(zombieB)
+        partida.managerProyectiles().agregarEntidad(new Proyectil(position = game.at(3, 2), daño = 5))
+        partida.managerProyectiles().tick()
+        assert.equals(15, zombieA.vida() + zombieB.vida())
+        assert.notThat(partida.managerProyectiles().hayEntidades())
+    }
+
     test "el proyectil helado hace daño y hace retroceder al zombie" {
         const zombie = new Zombie(position = game.at(5, 2))
         game.addVisual(zombie)
@@ -211,7 +224,7 @@ describe "oleadas y soles" {
         oleadas.tick() // arranca la oleada 1: con el dado cargado trae 1 zombie
         oleadas.tick() // el zombie sale de la cola y entra al tablero
         assert.equals(1, oleadas.numeroDeOleada())
-        assert.that(partida.managerZombies().hayZombieEn(game.at(game.width() - 1, 0)))
+        assert.equals(1, game.getObjectsIn(game.at(game.width() - 1, 0)).size())
         assert.notThat(oleadas.hayEntidades())
     }
 

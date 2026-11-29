@@ -78,7 +78,7 @@ object partida {
     // cada manager recibe al crearse los otros managers que necesita
     method crearManagers() {
         managerZombies = new ManagerZombies()
-        managerProyectiles = new ManagerProyectiles(managerDeZombies = managerZombies)
+        managerProyectiles = new ManagerProyectiles()
         managerPlantas = new ManagerPlantas(managerDeProyectiles = managerProyectiles, managerDeZombies = managerZombies)
         oleada = new Oleadas(managerZombies = managerZombies)
         managerDeSoles = new ManagerDeSoles()

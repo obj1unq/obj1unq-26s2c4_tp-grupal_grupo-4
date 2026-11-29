@@ -2,8 +2,23 @@ import entidades.entidad.*
 
 class Proyectil inherits Entidad(image = "proyectil.png") {
     const daño = 10
+    var yaPego = false // le pega a un solo zombie, aunque haya varios en la celda
+
+    method yaPego() = yaPego
 
     method puedeMover() = position.x() < game.width() - 1
+
+    // le avisa a lo que hay en su celda que lo tocó (si es un zombie, le pide que le pegue)
+    method chocarConLoQueHayEnSuCelda() {
+        game.colliders(self).forEach({ algo => algo.tocadoPorProyectil(self) })
+    }
+
+    method pegarle(zombie) {
+        if (not yaPego) {
+            yaPego = true
+            zombie.recibirProyectil(self)
+        }
+    }
 
     method mover() {
         position = position.right(1)
