@@ -88,6 +88,8 @@ object avisoDeHorda {
     }
   }
 
-  // está en el tablero: si el cabezal pasa por arriba, no pasa nada
+  // está en el medio del pasto: si el cabezal, un zombie o un proyectil pasan por arriba, no pasa nada
   method tocadoPorCabezal(cabezal) {}
+  method tocadoPorZombie(zombie) {}
+  method tocadoPorProyectil(proyectil) {}
 }

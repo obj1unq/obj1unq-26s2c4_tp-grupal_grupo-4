@@ -7,8 +7,11 @@ class Entidad {
     method position() = position
     method image() = image
 
-    // double dispatch con el cabezal: por defecto no pasa nada (pasto, plantas, zombies...)
+    // Colisiones con double dispatch: el que se mueve le avisa a todo lo que hay en su celda (game.colliders)
+    // y cada cosa decide qué le pasa. Por defecto no pasa nada (pasto, soles, otros zombies...)
     method tocadoPorCabezal(cabezal) {}
+    method tocadoPorZombie(zombie) {}
+    method tocadoPorProyectil(proyectil) {}
 }
 
 // Lo que tiene vida: plantas y zombies (mob se refiere a un personaje tipo NPC). Cada clase hija le pone su vida inicial.

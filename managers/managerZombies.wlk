@@ -1,21 +1,15 @@
 import managers.manager.*
-import juego.partida
 
 class ManagerZombies inherits Manager {
   var zombiesMatados = 0
 
   method zombiesMatados() = zombiesMatados
 
-  // el de plantas y el de zombies se necesitan entre sí: para no tener un ciclo al crearlos,
-  // este le pide el de plantas a la partida (igual que el cabezal)
-  method managerDePlantas() = partida.managerPlantas()
-
-  // primero se fija si está muerto: así un zombie muerto ya no come ni camina
+  // primero se fija si está muerto: así un zombie muerto ya no come ni camina.
+  // Si está vivo, el zombie solo se encarga de comer o caminar (colisiones con game.colliders)
   override method hacerPorCadaEntidad(zombie) {
     if (zombie.tieneQueMorir()) {
       self.matar(zombie)
-    } else if (self.managerDePlantas().hayPlantaEn(zombie.position())) {
-      zombie.atacar(self.managerDePlantas().plantaEn(zombie.position()))
     } else {
       zombie.pasarTick()
     }
@@ -31,10 +25,6 @@ class ManagerZombies inherits Manager {
   method algunZombieLlegoALaCasa() = entidades.any({ zombie => zombie.llegoALaCasa() })
 
   method hayZombiesEnFila(numeroDeFila) = entidades.any({ zombie => zombie.position().y() == numeroDeFila })
-
-  method hayZombieEn(posicion) = entidades.any({ zombie => zombie.position() == posicion })
-
-  method zombieEn(posicion) = entidades.find({ zombie => zombie.position() == posicion })
 
   method zombiesEn(celdas) = entidades.filter({ zombie => celdas.contains(zombie.position()) })
 

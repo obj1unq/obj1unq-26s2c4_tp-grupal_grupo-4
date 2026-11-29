@@ -28,6 +28,11 @@ class Planta inherits Mob {
 
     // por defecto no hace nada (la nuez solo aguanta)
     method accionar(manager) {}
+
+    // double dispatch: si un zombie llega a su celda, la muerde
+    override method tocadoPorZombie(zombie) {
+        zombie.atacar(self)
+    }
 }
 
 
