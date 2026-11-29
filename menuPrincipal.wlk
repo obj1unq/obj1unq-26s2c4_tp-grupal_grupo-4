@@ -38,6 +38,11 @@ object cartelNombre {
     method textColor() = "FFFF00FF"
 }
 
+object menuNombre{
+    const property position = game.at(0, 0)
+    const property image = "menuNombre.jpeg"
+}
+
 object pantallaNombre {
     const letras = ["a","b","c","d","e","f","g","h","i","j","k","l","m",
                     "n","o","p","q","r","s","t","u","v","w","x","y","z"]
@@ -45,6 +50,7 @@ object pantallaNombre {
     method mostrar() {
         jugador.borrarNombre()
         tablero.cubrirDePasto()
+        game.addVisual(menuNombre)
         game.addVisual(new Cartel(position = game.at(4, 4), text = "Escribí tu nombre y apretá ENTER"))
         game.addVisual(cartelNombre)
         letras.forEach({ letra =>
@@ -66,6 +72,11 @@ object pantallaNombre {
     }
 }
 
+object imagenResultados {
+    const property position = game.at(0, 0)
+    const property image = "menuResultados.png"
+}
+
 // El juego es de supervivencia: no se gana. Al terminar se muestra el resultado y las últimas partidas jugadas.
 object finDePartida {
     // donde van los carteles del historial (dos columnas, dos filas)
@@ -73,6 +84,7 @@ object finDePartida {
 
     method mostrar() {
         tablero.cubrirDePasto()
+        game.addVisual(imagenResultados)
         game.addVisual(new Cartel(position = game.at(4, 5),
                                   text = "Fin de la partida, " + jugador.nombre() + "!",
                                   textColor = "FF4040FF"))
