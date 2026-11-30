@@ -8,7 +8,7 @@ import extras.*
 describe "jugador" {
 
     method initialize() {
-        jugador.reiniciarSoles() // arranca con 150
+        jugador.reiniciarSoles() 
     }
 
     test "ganar y gastar soles" {
@@ -42,7 +42,7 @@ describe "cabezal" {
     method initialize() {
         partida.crearManagers()
         cabezal.moverA(game.at(3, 2))
-        jugador.reiniciarSoles() // arranca con 150
+        jugador.reiniciarSoles() 
     }
 
     test "plantar un lanzaguisante cobra 100 soles y lo agrega al manager" {

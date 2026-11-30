@@ -2,10 +2,8 @@ import extras.Sol
 import tablero.*
 import random.*
 
-// Tira soles en lugares al azar cada tanto. Cada sol se va solo si nadie lo junta (Sol.aparecer),
-// así que no hace falta guardarlos: por eso no hereda de Manager, no tiene ninguna colección.
 class ManagerDeSoles {
-    const azar = generadorDeNumeros // en los tests se puede reemplazar por un dado cargado
+    const azar = generadorDeNumeros 
     const ticksMinimosEntreSoles = 10
     const ticksMaximosEntreSoles = 40
     var ticksParaElProximoSol = 2

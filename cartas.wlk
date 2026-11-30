@@ -3,18 +3,14 @@ import entidades.plantas.*
 import tablero.*
 import juego.*
 
-// Una carta es lo que el jugador elige en el panel: sabe su tecla, cómo se ve y cómo crear su planta.
-// Clase abstracta: crearPlantaEn no tiene cuerpo, cada carta concreta lo redefine.
 class Carta {
     const property tecla
     const property image
 
-    // cada carta se ubica en la columna de su tecla: la carta 2 en la columna 2
     method position() = game.at(tecla, tablero.filaDelPanel())
     method text() = tecla.toString()
     method textColor() = "FFFFFFFF"
 
-    // el cabezal no pregunta qué carta es: le pide esto a cualquiera (polimorfismo)
     method crearPlantaEn(posicion)
 }
 

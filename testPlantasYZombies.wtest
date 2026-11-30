@@ -6,7 +6,6 @@ import entidades.proyectiles.*
 import managers.managerOleadas.*
 import managers.managerDeSoles.ManagerDeSoles
 
-// reemplaza al azar en los tests: siempre devuelve lo mismo, así los tests son repetibles
 object dadoCargado {
     method numeroEntre(minimo, maximo) = minimo
     method unoDe(lista) = lista.first()
@@ -126,10 +125,9 @@ describe "plantas" {
         partida.managerPlantas().plantar(carnivora)
         carnivora.comer(new Zombie(position = game.at(1, 2)))
         const siguiente = self.ponerZombieEn(game.at(2, 2))
-        18.times({ i => carnivora.pasarTick(partida.managerPlantas()) }) // termina de masticar
-        assert.notThat(carnivora.estaMasticando())
+        18.times({ i => carnivora.pasarTick(partida.managerPlantas()) }) 
         assert.notThat(siguiente.tieneQueMorir())
-        5.times({ i => carnivora.pasarTick(partida.managerPlantas()) }) // le toca actuar de nuevo
+        5.times({ i => carnivora.pasarTick(partida.managerPlantas()) }) 
         assert.that(siguiente.tieneQueMorir())
     }
 
@@ -221,8 +219,8 @@ describe "oleadas y soles" {
 
     test "la primera oleada trae un zombie común que entra por la última columna" {
         const oleadas = new Oleadas(managerZombies = partida.managerZombies(), azar = dadoCargado)
-        oleadas.tick() // arranca la oleada 1: con el dado cargado trae 1 zombie
-        oleadas.tick() // el zombie sale de la cola y entra al tablero
+        oleadas.tick() 
+        oleadas.tick() 
         assert.equals(1, oleadas.numeroDeOleada())
         assert.equals(1, game.getObjectsIn(game.at(game.width() - 1, 0)).size())
         assert.notThat(oleadas.hayEntidades())

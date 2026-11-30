@@ -5,7 +5,6 @@ import cartas.*
 import juego.*
 import entidades.entidad.*
 
-// hereda de Entidad: así tiene position e image como el resto de las cosas del tablero
 object cabezal inherits Entidad(position = game.at(0, 0), image = "cabezal.png") {
 
     // MOVIMIENTO: solo dentro del pasto, nunca sobre el panel
@@ -48,9 +47,7 @@ object cabezal inherits Entidad(position = game.at(0, 0), image = "cabezal.png")
             keyboard.num(carta.tecla()).onPressDo({ self.plantar(carta) })
         })
         keyboard.x().onPressDo({ self.sacarPlantaDeAca() })
-        // double dispatch: el cabezal no pregunta qué tocó, le avisa al otro y cada uno sabe qué hacer
         game.onCollideDo(self, { algo => algo.tocadoPorCabezal(self) })
-        // los errores (sin soles, celda ocupada) los "dice" el cabezal
         game.errorReporter(self)
     }
 }

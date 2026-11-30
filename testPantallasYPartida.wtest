@@ -38,7 +38,6 @@ describe "partida" {
         partida.crearManagers()
     }
 
-    // mete en el tablero un zombie ya muerto: en el próximo tick el manager lo saca y lo cuenta
     method matarUnZombie() {
         const zombie = new Zombie(position = game.at(5, 2), vida = 0)
         game.addVisual(zombie)

@@ -3,11 +3,9 @@ import random.*
 import tablero.*
 import entidades.zombies.*
 
-// Las oleadas son infinitas y cada una es más difícil que la anterior (el juego es de supervivencia).
-// La colección de este manager es la cola de zombies que todavía no entraron al tablero.
 class Oleadas inherits Manager {
   const managerZombies
-  const azar = generadorDeNumeros // en los tests se reemplaza por un dado cargado
+  const azar = generadorDeNumeros 
   const cadaCuantasOleadasHayHorda = 5
   const ticksMinimosDeDescanso = 50
   const ticksMaximosDeDescanso = 100
@@ -16,7 +14,6 @@ class Oleadas inherits Manager {
 
   method numeroDeOleada() = numeroDeOleada
 
-  // mientras haya zombies en la cola, entra uno por tick; cuando se vacía, se descansa y viene la siguiente
   override method hacerPorTick() {
     if (self.hayEntidades()) {
       self.desencolarZombie()
@@ -44,13 +41,11 @@ class Oleadas inherits Manager {
 
   method esHorda() = numeroDeOleada % cadaCuantasOleadasHayHorda == 0
 
-  // entre la oleada y el doble; en las hordas, el doble de eso
   method cantidadDeZombies() {
     const cantidad = azar.numeroEntre(numeroDeOleada, numeroDeOleada * 2)
     return if (self.esHorda()) cantidad * 2 else cantidad
   }
 
-  // al principio solo zombies comunes, después se suman los de cono y más adelante los de cubo
   method tiposDisponiblesSegunOleada() {
     if (numeroDeOleada <= 2) return [{ pos => new Zombie(position = pos) }]
     if (numeroDeOleada <= 4) return [{ pos => new Zombie(position = pos) }, { pos => new ZombieCono(position = pos) }]
@@ -59,7 +54,6 @@ class Oleadas inherits Manager {
 
   method crearZombieAleatorio() = azar.unoDe(self.tiposDisponiblesSegunOleada()).apply(self.lugarDeEntrada())
 
-  // entran por la última columna, en cualquier fila de pasto
   method lugarDeEntrada() = game.at(game.width() - 1, azar.numeroEntre(0, tablero.filaDelPanel() - 1))
 
   method desencolarZombie() {
@@ -70,7 +64,6 @@ class Oleadas inherits Manager {
   }
 }
 
-// Cartel que avisa que viene una horda y se va solo a los pocos segundos
 object avisoDeHorda {
   method position() = game.center()
   method text() = "¡SE ACERCA UNA GRAN HORDA!"
@@ -81,14 +74,12 @@ object avisoDeHorda {
     game.schedule(3000, { self.ocultar() })
   }
 
-  // si la partida ya terminó, game.clear() lo sacó antes
   method ocultar() {
     if (game.hasVisual(self)) {
       game.removeVisual(self)
     }
   }
 
-  // está en el medio del pasto: si el cabezal, un zombie o un proyectil pasan por arriba, no pasa nada
   method tocadoPorCabezal(cabezal) {}
   method tocadoPorZombie(zombie) {}
   method tocadoPorProyectil(proyectil) {}
