@@ -6,7 +6,6 @@ import menuPrincipal.*
 import sonidos.*
 import historial.*
 
-//Todos los manager
 import managers.managerZombies.ManagerZombies
 import managers.managerOleadas.Oleadas
 import managers.managerProyectiles.ManagerProyectiles
@@ -17,29 +16,24 @@ object juego {
 
     method configurar() {
         game.title("Plantas vs Zombies")
-        game.height(6) // 5 filas de pasto + 1 de panel
-        game.width(10) // 1 columna para los soles, 8 para las cartas y 1 para la oleada
+        game.height(6) 
+        game.width(10) 
         game.cellSize(100)
-        // se espera a que el juego arranque (game.start()): antes de eso Wollok no deja reproducir sonidos
         game.schedule(1, { self.cambiar(menuPrincipal) })
     }
 
-    // Cada pantalla (menuPrincipal, pantallaNombre, partida, finDePartida) entiende mostrar() y sonar().
-    // El juego no pregunta cuál es: limpia todo y le dice que se muestre y que suene (polimorfismo).
     method cambiar(pantalla) {
         game.clear()
         pantalla.mostrar()
         pantalla.sonar()
     }
 
-    // se llama desde adentro de un tick: se espera a que ese tick termine antes de limpiar todo
     method terminar(pantallaFinal) {
         game.schedule(1, { self.cambiar(pantallaFinal) })
     }
 }
 
 object partida {
-    // se crean de nuevo en cada partida (crearManagers). Desde afuera solo se consultan
     var managerProyectiles = null
     var managerZombies = null
     var managerPlantas = null
@@ -51,19 +45,17 @@ object partida {
     method managerProyectiles() = managerProyectiles
     method oleada() = oleada
 
-    // un solo tick para todo el juego, así el orden es siempre el mismo
     method tick() {
-        oleada.tick()             // 1. si hay zombies en la cola, entra uno al tablero
-        managerPlantas.tick()     // 2. las plantas actúan (disparan, generan soles, explotan...)
-        managerProyectiles.tick() // 3. los proyectiles avanzan o le pegan a un zombie
-        managerZombies.tick()     // 4. los zombies mueren, comen o caminan
-        managerDeSoles.tick()     // 5. cada tanto cae un sol
-        self.chequearFinDelJuego() // 6. ¿algún zombie llegó a la casa?
+        oleada.tick()             
+        managerPlantas.tick()     
+        managerProyectiles.tick() 
+        managerZombies.tick()     
+        managerDeSoles.tick()     
+        self.chequearFinDelJuego() 
     }
 
     method mostrar() {
         jugador.reiniciarSoles()
-        // primero hay que dibujar el tablero para que no pise a las plantas y a los zombies visualmente
         tablero.dibujarTablero()
         self.crearManagers()
         cabezal.configurar()
@@ -75,7 +67,6 @@ object partida {
     }
     method zombiesMatados() = managerZombies.zombiesMatados()
 
-    // cada manager recibe al crearse los otros managers que necesita
     method crearManagers() {
         managerZombies = new ManagerZombies()
         managerProyectiles = new ManagerProyectiles()
@@ -88,7 +79,6 @@ object partida {
         game.onTick(250, "mastertick", { self.tick() })
     }
 
-    // FIN DEL JUEGO: es de supervivencia, no se gana. La partida termina cuando un zombie llega a la casa
     method perdioElJugador() = managerZombies.algunZombieLlegoALaCasa()
 
     method chequearFinDelJuego() {
@@ -97,7 +87,6 @@ object partida {
         }
     }
 
-    // se guarda el resultado en el historial y se pasa a la pantalla final
     method finalizar() {
         historial.registrar(self.resultado())
         juego.terminar(finDePartida)

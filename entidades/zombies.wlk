@@ -2,15 +2,13 @@ import entidades.entidad.*
 import sonidos.*
 
 class Zombie inherits Mob(image = "zombie.png", vida = 10, position = game.at(0, 0)) {
-  const ticksPorPaso = 10 // cuántos ticks tarda en dar un paso: más alto, más lento
+  const ticksPorPaso = 10 
   const daño = 10
   var ticksDesdeElUltimoPaso = 0
   var estaComiendo = false
 
   method estaComiendo() = estaComiendo
 
-  // orden: le avisa a lo que hay en su celda que lo tocó (si es una planta, la muerde).
-  // Si no está comiendo, avanza
   method pasarTick() {
     estaComiendo = false
     game.colliders(self).forEach({ algo => algo.tocadoPorZombie(self) })
@@ -19,7 +17,6 @@ class Zombie inherits Mob(image = "zombie.png", vida = 10, position = game.at(0,
     }
   }
 
-  // pasa un tick de caminata y, si ya le toca, da un paso
   method avanzar() {
     ticksDesdeElUltimoPaso += 1
     if (self.leTocaCaminar()) {
@@ -27,7 +24,6 @@ class Zombie inherits Mob(image = "zombie.png", vida = 10, position = game.at(0,
     }
   }
 
-  // consulta: solo pregunta, no cambia nada
   method leTocaCaminar() = ticksDesdeElUltimoPaso >= ticksPorPaso
 
   method caminar() {
@@ -41,12 +37,10 @@ class Zombie inherits Mob(image = "zombie.png", vida = 10, position = game.at(0,
     planta.recibirDaño(daño)
   }
 
-  // double dispatch: un proyectil llegó a su celda, le pide que le pegue
   override method tocadoPorProyectil(proyectil) {
     proyectil.pegarle(self)
   }
 
-  // lo toca un proyectil: suena el impacto y el proyectil hace su efecto (daño, frío...)
   method recibirProyectil(proyectil) {
     efectos.reproducir("impacto.mp3")
     proyectil.aplicarEfecto(self)
@@ -63,7 +57,6 @@ class Zombie inherits Mob(image = "zombie.png", vida = 10, position = game.at(0,
     }
   }
 
-  // la casa está a la izquierda del tablero
   method llegoALaCasa() = position.x() < 0
 }
 

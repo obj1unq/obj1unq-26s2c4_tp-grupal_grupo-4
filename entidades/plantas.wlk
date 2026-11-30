@@ -79,7 +79,6 @@ class PlantaCarnivora inherits Planta(image = "plantaCarnivora.png", costoEnSole
 
     method estaMasticando() = ticksMasticando > 0
 
-    // mientras mastica solo descuenta; cuando termina vuelve a funcionar como cualquier planta
     override method pasarTick(manager) {
         if (self.estaMasticando()) {
             game.say(self, "Estoy comiendo!")
@@ -102,7 +101,6 @@ class PlantaCarnivora inherits Planta(image = "plantaCarnivora.png", costoEnSole
     }
 }
 
-// Clase abstracta: cada explosiva dice qué celdas alcanza (celdasAlrededor) y explotar es igual para todas
 class PlantaExplosiva inherits Planta {
     const dañoExplosion = 100
 
@@ -133,7 +131,6 @@ class Petacereza inherits PlantaExplosiva(image = "petaCereza.png", costoEnSoles
     ]
 }
 
-// es una mina: explota recién cuando un zombie la muerde
 class Patapum inherits PlantaExplosiva(image = "patapum.png", costoEnSoles = 25, vida = 50, ticksPorAccion = 3) {
     var fueMordida = false
 
